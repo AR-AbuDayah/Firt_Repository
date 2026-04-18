@@ -33,3 +33,5 @@ distance = 2080
 result = get_point_towards_city(x1, z1, x2, z2, distance)
 
 print(f"X = {result[0]}, Z = {result[1]}")
+
+#dsadasd
