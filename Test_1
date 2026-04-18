@@ -1,0 +1,35 @@
+import math
+
+def get_point_towards_city(x1, z1, x2, z2, distance):
+    # الفرق بين النقاط (Vector)
+    dx = x2 - x1
+    dz = z2 - z1
+
+    # طول المسافة
+    length = math.sqrt(dx**2 + dz**2)
+
+    # تطبيع الاتجاه (Unit Vector)
+    nx = dx / length
+    nz = dz / length
+
+    # نضرب بالمسافة المطلوبة
+    new_x = x1 + nx * distance
+    new_z = z1 + nz * distance
+
+    return round(new_x), round(new_z)
+
+
+# ====== مثال استخدام ======
+
+# مدينتك الأولى
+x1, z1 = -1137, -718
+
+# مدينة الهدف (مثلاً Kholesh)
+x2, z2 = -4166, -3856
+
+# المسافة اللي بدك إياها (مثلاً 2080 بلوك)
+distance = 2080
+
+result = get_point_towards_city(x1, z1, x2, z2, distance)
+
+print(f"X = {result[0]}, Z = {result[1]}")
